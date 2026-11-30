@@ -1,92 +1,71 @@
-# User Management API
+# 🔐 User Management API
 
-API REST com autenticação JWT para gerenciamento de usuários.
+> Authentication and user management REST API with **Spring Boot, Spring Security and JWT**, featuring role-based access control.
 
-## Tecnologias
+![Java](https://img.shields.io/badge/Java-25-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.0-6DB33F?logo=springboot&logoColor=white)
+![Spring Security](https://img.shields.io/badge/Spring_Security-JWT-6DB33F?logo=springsecurity&logoColor=white)
+![H2](https://img.shields.io/badge/Database-H2-1021FF)
 
-- Java 17
-- Spring Boot 4.0.2
-- Spring Security + JWT
-- Spring Data JPA
-- H2 Database
-- Maven
+---
 
-## Funcionalidades
+## 📌 About
 
-- Registro e autenticação de usuários
-- CRUD completo de usuários
-- Autenticação stateless com JWT
-- Controle de acesso por roles
-- Criptografia de senhas (BCrypt)
+This API handles **user registration, login and authorization**. On login, it issues a **JWT valid for 24 hours**. Protected endpoints validate the token through a custom Spring Security filter, and admin-only operations are restricted with `@PreAuthorize`.
 
-## Arquitetura
+## ✨ Features
+
+- User registration with input validation
+- Password hashing with BCrypt
+- Stateless authentication with JWT
+- Role-based authorization (`USER` / `ADMIN`)
+- In-memory H2 database for quick local testing
+
+## 🛠️ Tech Stack
+
+Java · Spring Boot · Spring Security · JWT (jjwt) · Spring Data JPA · Bean Validation · H2 · Lombok · Maven
+
+## 🏗️ Architecture
 
 ```
-controller/   → Endpoints REST
-service/      → Regras de negócio
-repository/   → Acesso a dados
-entity/       → Modelos
-dto/          → Transfer objects
-security/     → Configuração JWT e Spring Security
+com.seuprojeto.usermanagement
+├── controller   # AuthController, UserController
+├── dto          # Request/Response DTOs
+├── entity       # User entity
+├── repository   # Spring Data JPA
+├── security     # JWT filter and security configuration
+└── service      # Business rules
 ```
 
-## Como executar
+## 🔌 Endpoints
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| `POST` | `/api/auth/register` | Public | Register a new user |
+| `POST` | `/api/auth/login` | Public | Log in and receive a JWT |
+| `GET` | `/api/users/me` | Authenticated | Get the logged-in user |
+| `GET` | `/api/users/{id}` | Authenticated | Get a user by ID |
+| `GET` | `/api/users` | ADMIN | List all users |
+| `DELETE` | `/api/users/{id}` | ADMIN | Delete a user |
+
+Protected endpoints require:
+
+```
+Authorization: Bearer <your_jwt_token>
+```
+
+## ▶️ Running Locally
 
 ```bash
-# Clone e entre no diretório
 git clone https://github.com/annakkarolyne/usermanagement.git
-cd usermanagement
-
-# Execute
-mvn spring-boot:run
+cd usermanagement/usermanagement
+./mvnw spring-boot:run
 ```
 
-Aplicação disponível em `http://localhost:8080`
+- API: http://localhost:8080
+- H2 Console: http://localhost:8080/h2-console (JDBC URL `jdbc:h2:mem:testdb`, user `sa`, no password)
 
-## Endpoints principais
+## 👩‍💻 Author
 
-### Registro
-```http
-POST /api/auth/register
-{
-  "username": "usuario",
-  "email": "email@exemplo.com",
-  "password": "senha123"
-}
-```
-
-### Login
-```http
-POST /api/auth/login
-{
-  "username": "usuario",
-  "password": "senha123"
-}
-```
-
-Retorna token JWT para usar nas próximas requisições.
-
-### Usuários (autenticado)
-```http
-GET    /api/users        # Listar
-GET    /api/users/{id}   # Buscar
-PUT    /api/users/{id}   # Atualizar
-DELETE /api/users/{id}   # Deletar
-```
-
-Header necessário: `Authorization: Bearer {token}`
-
-## Banco de dados
-
-H2 Console: `http://localhost:8080/h2-console`
-- JDBC URL: `jdbc:h2:mem:testdb`
-- Username: `sa`
-- Password: (vazio)
-
-## Notas técnicas
-
-- Tokens JWT com validade de 24h
-- Dependência circular resolvida com `@Lazy`
-- Senhas nunca expostas nas respostas
-- Validação de dados em todos os endpoints
-
+**Ana Caroline Bugatto**
+[LinkedIn](https://www.linkedin.com/in/ana-caroline-bugatto-580336299/) · [GitHub](https://github.com/annakkarolyne)
